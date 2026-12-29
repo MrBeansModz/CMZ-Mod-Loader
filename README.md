@@ -12,6 +12,16 @@ Unofficial: not made or supported by DigitalDNA Games. You need your own copy of
 | **CMZ Vanilla +** | 1.1.5 | New land with lakes and ruins, more blocks, plants, skies, light and reflections, far view, a new crafting screen and hotbar. Each part has its own switch. |
 | **Mystical Farming** | 0.6.2 | Grow coal, metals, diamonds and more from seeds, with machines, altars, armor, bows and guns. Single-player only. See the [full guide](docs/Mystical-Farming.md). |
 
+## Screenshots
+
+Real pictures from the game, with both mods on. Click one to see it large.
+
+| Mystical Farming | CMZ Vanilla + |
+| --- | --- |
+| [![A farm with crops, machines and an altar](docs/pictures/farm.jpg)](docs/pictures/farm.jpg)<br>A farm with machines | [![A lake with islands and water lilies](docs/pictures/lake.jpg)](docs/pictures/lake.jpg)<br>Lakes and islands |
+| [![An infusion altar at night](docs/pictures/altar.jpg)](docs/pictures/altar.jpg)<br>An altar at night | [![An old stone tower in a meadow](docs/pictures/tower.jpg)](docs/pictures/tower.jpg)<br>A tower to explore |
+| [![A bow in the hand in front of the farm](docs/pictures/hotbar.jpg)](docs/pictures/hotbar.jpg)<br>An essence bow, and the new hotbar | [![The crafting screen with the machines of Mystical Farming](docs/pictures/crafting.jpg)](docs/pictures/crafting.jpg)<br>The new crafting screen |
+
 ## Play
 
 Download the Mod Loader and the mods you want from the [Releases](../../releases) page. Don't use the green **Code** button: that is only the source code.
