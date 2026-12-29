@@ -44,7 +44,7 @@ Turn mods on or off in the launcher, or in the game under **Mods**. If you add o
 
 Mystical Farming brings CMZ Vanilla + with it. Worlds made with the new land or blocks of CMZ Vanilla + need it, so keep it on for them.
 
-A mod is a program with full access to your PC, so only install mods from people you trust. Windows may warn about the launcher, because it has no paid signature. The log can contain the name of your Windows user, so look before you post it.
+A mod is a program with full access to your PC, so only install mods from people you trust. Windows may warn about the launcher, because it has no paid signature.
 
 More: [loader](READ-ME-loader.txt), [CMZ Vanilla +](READ-ME-VanillaPlus.txt), [Mystical Farming](READ-ME-MysticalFarming.txt)
 
