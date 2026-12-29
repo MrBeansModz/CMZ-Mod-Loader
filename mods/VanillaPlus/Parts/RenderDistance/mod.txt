@@ -1,0 +1,4 @@
+name = Render Distance and Graphics
+author = Beans
+version = 0.1.4
+description = See up to 512 blocks far, and set all graphics in one screen: Graphics in the menu.

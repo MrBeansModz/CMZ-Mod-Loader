@@ -1,0 +1,4 @@
+name = Realistic Blocks
+author = Beans
+version = 0.1.1
+description = Gives the game's own blocks more depth and detail.

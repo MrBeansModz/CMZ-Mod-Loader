@@ -1,0 +1,10 @@
+namespace MysticalFarming
+{
+    /// <summary>Made in Blender by our own scripts, written by export.py. Do not edit by hand.</summary>
+    static partial class InsaniumModels
+    {
+        public static readonly Mesh StarTintFar = new Mesh(delegate { return new ulong[] {
+            0x6248606060F060F3,0x855618CF43055B08,0x55431B554F1190C1,0x5C2AB6862AB697DB,0x185FD303032E246C,0xFF98860997F0C3FA,0xD9D813806067FC33,0x2B796360CFFB5C48,0x4583B64212A19DB,0x92450015C20A00CE,0x484CFDC914FFDC91,0x675400EC85DB22C6,
+            0x64879840AE3F7760,0x47AB21CE1B921497,0xC50AC290103B88D2,0xD4075235906AC80D,0xC859EE8419CC953,0xE21818670C0C260C,0xA9181873360F6029,0xCCC14A803 }; });
+    }
+}

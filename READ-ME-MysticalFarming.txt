@@ -1,0 +1,31 @@
+MYSTICAL FARMING   by Beans
+A farming mod for CastleMiner Z: grow coal, metals, diamonds and more from seeds, with machines, altars,
+armor, bows and guns.
+
+INSTALL
+1. You need the CMZ Mod Loader, which is a download of its own.
+2. Copy your worlds somewhere safe first.
+3. Drop this zip into the Mods folder beside CMZModLauncher.exe. Then start the launcher and click "Play modded".
+CMZ Vanilla + comes with it and is added by itself. If you have the same or a newer version, yours stays.
+
+UPDATE
+Drop the new zip into the Mods folder. Don't delete the folder MysticalFarming first, because your farms are in it.
+
+GOOD TO KNOW
+It works in saved, offline, single-player worlds. Not online, and not in Endurance.
+You can switch CMZ Vanilla + off, and farming still works. Worlds with its new land or blocks need it, though.
+If the land under a farm is missing, its crops and machines are hidden and come back with the land.
+Your farms are kept in Mods\MysticalFarming\worlds. Don't delete that folder. If you move to another folder or PC, take it with you.
+The first start takes a few seconds longer.
+
+HOW TO START
+1. Get Inferium Essence from ore, zombies or grass.
+2. Craft a Seed Base (tab Farming), then a seed (tab Crops).
+3. Left-click the top of dirt or grass to plant. Crops grow while you play that world.
+4. Right-click a ripe crop to harvest. It regrows by itself.
+5. Craft 4 essence into what the crop is for (tab Crops, group Resources).
+
+THANKS
+Inspired by the Minecraft mods Mystical Agriculture, Mystical Agradditions and Mystical Automation by BlakeBr0.
+The ideas and many names come from there. The code, icons and models were made for CastleMiner Z, and no files of
+those mods are used. This is a fan project, not made or approved by BlakeBr0, Mojang or the makers of CastleMiner Z.

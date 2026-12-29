@@ -1,0 +1,26 @@
+CMZ VANILLA +   by Beans
+A mod for CastleMiner Z. Unofficial: not made or supported by DigitalDNA Games.
+
+INSTALL
+1. You need the CMZ Mod Loader, which is a download of its own.
+2. Copy your worlds somewhere safe first. See YOUR WORLDS below.
+3. Drop this zip into the Mods folder beside CMZModLauncher.exe. Then start the launcher and click "Play modded".
+
+WHAT IS IN IT
+  New Worlds             New land with lakes, ruins, towers and dungeons, for worlds you create from now on
+  More Blocks            14 stones and building blocks, with stairs and slabs
+  Meadow                 Grass, flowers and vines
+  Biome Skies            A sky for every area
+  Glow and Reflections   Glow, reflections, soft shadows and fog
+  Realistic Blocks       Blocks with real depth
+  Render Distance        See up to 512 blocks far, and a Graphics screen for all of this
+  Slate UI               A new crafting screen with search. It shows the recipes of other mods too
+  Classic HUD            One hotbar with hearts and stamina
+Switch each part on or off in the launcher, or in the game under Mods > CMZ Vanilla + > Parts.
+If the game is slow, open Graphics in the menu and choose Fast.
+
+YOUR WORLDS
+Worlds you already have keep their land. A world made with the new land or blocks needs CMZ Vanilla +
+to look right, so keep it on for that world. If you open it without the mod, don't build in it.
+Online, everyone needs the mod to play in a world with the new land.
+If you use Mystical Farming, it has to be version 0.6.2 or later. Older versions can delete farms when CMZ Vanilla + is off.

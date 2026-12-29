@@ -1,0 +1,579 @@
+MAKE A MOD FOR CASTLEMINER Z   by Beans
+For CMZ Mod Loader 0.6.1 (mod API 1). Unofficial: not made or supported by DigitalDNA Games.
+
+This takes you from nothing to a mod that you can share. You don't have to know how to program for the
+first part: copy, change and try. Part 2 is for looking things up.
+
+  PART 1: YOUR FIRST MOD
+    1  What you need
+    2  Build the example
+    3  Your first own mod
+    4  A new item that does something
+    5  Share it
+    6  Keep people's worlds safe
+    7  If it does not work
+
+  PART 2: REFERENCE
+    8  mod.txt
+    9  The class of your mod
+   10  Items
+   11  Recipes and tabs
+   12  Settings
+   13  Events
+   14  Messages and the log
+   15  Working with other mods
+   16  Changing the game itself
+   17  Multiplayer
+   18  Names of items, blocks and monsters
+
+
+======================================================================================================
+PART 1: YOUR FIRST MOD
+======================================================================================================
+
+1  WHAT YOU NEED
+------------------------------------------------------------------------------------------------------
+- CastleMiner Z on Steam. Start it once from Steam before you begin.
+- The CMZ Mod Loader. Unzip it, start it once, and check that "Play modded" works.
+- This folder. Unzip it next to the loader, so that these two folders are side by side:
+
+      CMZ Mod Loader
+      Make a mod
+
+  They can be anywhere, for example in Documents, but not in the game's folder. If they are side by side,
+  the build script finds the loader by itself.
+- A text editor. Notepad works. Notepad++ and Visual Studio Code are free and color the code.
+
+You don't have to install a compiler. Windows already has one.
+
+In Windows Explorer, turn on View > Show > File name extensions. Otherwise you may end up with a file
+called mod.txt.txt.
+
+
+2  BUILD THE EXAMPLE
+------------------------------------------------------------------------------------------------------
+"RubyExample" is a finished mod: a ruby, a pickaxe, a heart that heals, recipes and settings. Building
+means turning the code into a .dll file that the game can run.
+
+1. Close the game.
+2. Open the folder "Make a mod" in Explorer. Click into the address bar at the top, type  powershell
+   and press Enter. A window opens that is already in this folder.
+3. Type this and press Enter:
+
+      powershell -ExecutionPolicy Bypass -File .\build-mod.ps1 RubyExample
+
+   The part in the middle is needed because Windows blocks downloaded scripts. It only counts for this
+   one start.
+4. The last line should be:  Built RubyExample into ...\Mods\RubyExample
+5. Start the launcher. "Ruby Example" is in the list. Click "Play modded".
+6. In a world, open the crafting screen. There is a new tab, Rubies. Dig iron ore to find rubies.
+   In the main menu, open Mods and click Settings beside Ruby Example to see its settings.
+
+If the loader is somewhere else, say where. The same goes for the game, if it is on another drive:
+
+      powershell -ExecutionPolicy Bypass -File .\build-mod.ps1 RubyExample -Launcher "D:\CMZ Mod Loader" -GameDir "D:\Steam\steamapps\common\CastleMiner Z"
+
+
+3  YOUR FIRST OWN MOD
+------------------------------------------------------------------------------------------------------
+This mod makes 8 torches out of 1 log. It has only two files.
+
+1. In "Make a mod", create a folder. Its name is the ID of your mod, so think about it: it must never
+   change later. Use letters and digits without spaces. Here it is  LogTorches
+2. In that folder, create the file  mod.txt
+
+      name = Log Torches
+      author = Your name
+      version = 1.0
+      description = Craft 8 torches from 1 log.
+      api = 1
+
+3. Create the file  LogTorches.cs
+
+      using CMZLoader;
+      using DNA.CastleMinerZ.Inventory;
+
+      public class LogTorches : Mod
+      {
+          public override void Load()
+          {
+              Api.Crafting.Add("My tab", "Light",
+                  new Ingredient(InventoryItemIDs.Torch, 8),
+                  new Ingredient(InventoryItemIDs.LogBlock, 1));
+          }
+      }
+
+   In words: when the mod loads, add a recipe on the tab "My tab", in the group "Light". It makes 8
+   torches and costs 1 log. Small and capital letters matter in code, and so does every ; and bracket.
+
+4. Close the game and build it:
+
+      powershell -ExecutionPolicy Bypass -File .\build-mod.ps1 LogTorches
+
+5. Play. The crafting screen has your tab.
+
+Now change something, such as the 8, and build again. Those are all the steps there are: change, close
+the game, build, play. Press the up arrow in PowerShell to get the last command back.
+
+
+4  A NEW ITEM THAT DOES SOMETHING
+------------------------------------------------------------------------------------------------------
+This is a complete mod with an item, a picture, a recipe, a setting and an event. When you chop leaves
+with an axe, you sometimes find honey. Eating it heals you.
+
+Create a folder  Honey  with these three files.
+
+honey.png   A square picture, 64 or 128 pixels wide, with a see-through background. Paint cannot save
+            those well. Paint.NET, Krita and GIMP can, and are free. For a first try, copy ruby.png out
+            of RubyExample and rename it.
+
+mod.txt
+
+      name = Honey
+      author = Your name
+      version = 1.0
+      description = Find honey in leaves and eat it to heal.
+      api = 1
+
+Honey.cs
+
+      using System;
+      using CMZLoader;
+      using DNA.CastleMinerZ.Inventory;
+      using DNA.CastleMinerZ.Terrain;
+      using DNA.CastleMinerZ.UI;
+      using Microsoft.Xna.Framework;
+
+      public class Honey : Mod
+      {
+          readonly Random _random = new Random();
+          NumberSetting _chance;
+
+          public override void Load()
+          {
+              _chance = Api.Settings.Number("Honey chance", 10, 0, 100, 5, "How many of 100 leaves have honey in them.");
+
+              Api.Items.Add("honey", new NewItem
+              {
+                  Name = "Honey",
+                  Description = "Sweet. Left click to eat it and heal a little.",
+                  Picture = "honey.png",
+                  Color = Color.Orange,
+                  Stack = 50,
+                  OnUse = Eat
+              });
+
+              // 1 honey + 1 stick = 8 torches
+              Api.Crafting.Add("Honey", "Light", new Ingredient(InventoryItemIDs.Torch, 8),
+                  new Ingredient("honey", 1), new Ingredient(InventoryItemIDs.Stick, 1));
+
+              Api.Events.BlockDug += OnBlockDug;
+          }
+
+          void OnBlockDug(BlockEvent e)
+          {
+              if (e.Block != BlockTypeEnum.Leaves) return;
+              if (_random.Next(100) >= _chance) return;
+              InventoryItem honey = Api.Items.Find("honey").CreateItem(1);
+              InGameHUD.Instance.PlayerInventory.AddInventoryItem(honey);
+              Api.Messages.Show("You found honey!");
+          }
+
+          static bool Eat(InGameHUD hud)
+          {
+              if (hud.PlayerHealth >= 1) return false;                    // not hurt: keep the honey
+              hud.PlayerHealth = Math.Min(1, hud.PlayerHealth + 0.25f);   // 1 is full health
+              return true;                                                // true uses up one
+          }
+      }
+
+What the parts do:
+
+- The lines with "using" at the top say which parts of the game and the loader the code uses.
+- Load() runs once, when the game has started. New things are announced there.
+- "honey" in small letters is the ID of the item. Saved worlds know it by that, so never change it. The
+  Name is only for players, and you can change it any time.
+- OnUse = Eat says: on a left click with honey in the hand, run Eat.
+- BlockDug += OnBlockDug says: whenever the player has dug up a block, run OnBlockDug.
+- _chance is the setting. It appears in the Mods menu by itself.
+
+To try it fast, set "Honey chance" to 100 under Mods in the main menu.
+
+
+5  SHARE IT
+------------------------------------------------------------------------------------------------------
+1. In the launcher, click "Mods folder". Your finished mod is in there, with its .dll.
+2. Copy the folder of your mod to the desktop. In the copy, delete settings.txt: those are your own
+   settings.
+3. Add a READ-ME.txt that says what the mod does. Mention that it needs the CMZ Mod Loader.
+4. Right-click the folder and make a zip of it. The folder itself must be in the zip, not only the
+   files in it.
+5. Test the zip. Move your mod out of the Mods folder to another place, drop the zip in and start the
+   launcher. The mod must be back in the list.
+
+Players do the same: they drop your zip into the Mods folder of the loader, and the launcher unpacks it.
+
+An update: raise "version" in mod.txt, from 1.0 to 1.1 for example, then build and zip again. The loader
+only replaces a mod with a newer version. Without a higher number, players keep the old one. Their
+settings stay.
+
+Another mod can come along: put its folder into a folder called  With  inside your mod's folder. The
+launcher adds it if the player has none or an older one. Only do that with mods you may share.
+
+Only share pictures, sounds and code that you made or are allowed to share. Never share files of the
+game, or code copied out of it.
+
+
+6  KEEP PEOPLE'S WORLDS SAFE
+------------------------------------------------------------------------------------------------------
+A saved item is found by the name of your folder and the ID of the item, such as Honey and "honey".
+
+- Never rename the folder of your mod once somebody plays with it.
+- Never rename the ID of an item, and never use an old ID for something else.
+- If you take an item out of your mod, people who have some will see "(mod is off)" behind its name.
+  It is better to keep the item and only remove its recipe.
+- Tell players to copy their worlds before they add mods. The worlds are in
+  %LocalAppData%\CastleMinerZ  (type that into the address bar of Explorer).
+
+If a mod is switched off or deleted, its items stay in the world as gray stand-ins. They work again when
+the mod is back. But if someone plays the world without the loader and the game saves it, they are gone.
+
+
+7  IF IT DOES NOT WORK
+------------------------------------------------------------------------------------------------------
+While building, PowerShell shows the file and the line. In  Honey.cs(12,34): error  look at line 12.
+Start with the first error. The others often go away with it.
+
+  ; expected   } expected              Something is missing at the end of this line or the line before.
+  The name '...' does not exist        A typing mistake, small and capital letters mixed up, or a "using"
+  The type or namespace '...'          line at the top is missing. The list of them is in 9.
+  could not be found
+  Unexpected character '$'             This compiler knows C# 5 only. Write "a" + b, not $"a{b}".
+                                       ?.  and methods with  =>  do not work either. x => x + 1 does.
+  Could not write to output file       The game or the launcher is still open. Close it.
+  CMZLoader.dll is not in ...          Give the folder of the loader with -Launcher. See 2.
+  CastleMinerZ.exe is not in ...       Give the folder of the game with -GameDir. See 2.
+  Microsoft.Xna.Framework is missing   Start the game once from Steam. That installs it.
+
+In the game, the main menu says at the bottom how many mods failed. Click "View log" in the launcher and
+look for the name of your mod.
+
+  Could not load ...                   The lines under it say why. "at Honey.Load()" is the place.
+  Needs a newer mod loader             Update the loader, or lower "needs loader" in mod.txt.
+  No class deriving from Mod           The class must look like  public class Honey : Mod
+  No recipe for ..., because there     The ID in the recipe is written differently from the one in
+  is no item ...                       Items.Add, or it is from a mod that is not there.
+  The picture ... could not be read    The file is not in the folder, or has another name.
+  ... failed in Update and was         The mod is off until the next start. The other mods go on.
+  switched off for this session
+
+If the mod is not in the list at all, its folder has no mod.txt, or the file is called mod.txt.txt.
+The log can contain the name of your Windows user, so look before you post it.
+
+
+======================================================================================================
+PART 2: REFERENCE
+======================================================================================================
+
+Everything of the loader is reached through  Api  inside your mod's class. What is in here stays the same
+in later versions of API 1, so your mod keeps working.
+
+
+8  MOD.TXT
+------------------------------------------------------------------------------------------------------
+  name = Honey                    What players see.
+  author = Your name
+  version = 1.0                   Numbers with dots. Raise it for each update.
+  description = One line.
+  api = 1                         The version of the mod API you use.
+
+Only if you need them:
+
+  needs = IdA, IdB                Loads after these mods, and not at all if one is missing, off or
+                                  broken. An ID is the name of a mod's folder.
+  after = IdA                     Loads after it if it is there, and also without it.
+  needs loader = 0.6.1            Does not load with an older loader.
+  dll = Other.dll                 If the .dll is not called like the folder.
+
+
+9  THE CLASS OF YOUR MOD
+------------------------------------------------------------------------------------------------------
+Exactly one class must derive from Mod. You can have as many other classes and .cs files as you like, and
+the build script takes all of them. Write only those of these methods that you need:
+
+  public override void Load()                   Once, when the game has started. Add items, recipes,
+                                                settings and events here.
+  public override void AfterLoad()              Once, when all mods have loaded. Look for things of
+                                                other mods here.
+  public override void Update(GameTime time)    Every frame, in menus too. Keep it short.
+  public override void OnWorldEnter()           The player has entered a world.
+  public override void OnWorldExit()            The player has left a world.
+
+  Api            The parts described below.
+  Game           The running game, a CastleMinerZGame.
+  Info.Folder    The folder of your mod, for reading your own files.
+
+The lines at the top of a .cs file that you may need:
+
+  using System;                          Random, Func, Math, Exception
+  using CMZLoader;                       Mod, Api, NewItem, Ingredient, settings and events
+  using DNA.CastleMinerZ;                PickupManager, PlayerMode
+  using DNA.CastleMinerZ.AI;             EnemyTypeEnum, DragonTypeEnum
+  using DNA.CastleMinerZ.Inventory;      InventoryItem, InventoryItemIDs, Recipe
+  using DNA.CastleMinerZ.Terrain;        BlockTypeEnum
+  using DNA.CastleMinerZ.UI;             InGameHUD
+  using HarmonyLib;                      HarmonyPatch
+  using Microsoft.Xna.Framework;         Color, Vector3, GameTime
+  using Microsoft.Xna.Framework.Graphics;    Model, Texture2D
+
+If one of the methods above stops with an error, your mod is off until the next start, and the other
+mods go on.
+
+
+10  ITEMS
+------------------------------------------------------------------------------------------------------
+  Api.Items.Add("ruby", new NewItem { Name = "Ruby", Picture = "ruby.png" });
+
+An ID has only a to z, 0 to 9 and _ in it. You don't choose a number. The loader gives every item its own
+and remembers it, so two mods can both have a "ruby".
+
+  Name            Needed. What players see.
+  Description     One or two short sentences for the crafting screen.
+  Picture         A .png in your folder.
+  Stack           How many fit in one slot, up to 8191. Normally 255. Use 1 for tools.
+  Color           The color in the hand and on the ground, such as Color.Orange.
+  Model           Another shape in the hand and on the ground. Normally a lump of ore.
+  OnUse           A method that runs on a left click. Return true to use one up.
+  Reusable        true: never used up, and OnUse repeats while the button is held.
+  DigsLike        Digs the same blocks as this tool of the game: InventoryItemIDs.IronPickAxe
+  DigSpeed        How many times as fast as that tool. 2 is twice as fast.
+  Damage          Damage of a hit. The game's knives: iron 0.5, gold 1, diamond 2, bloodstone 4.
+
+A tool or a weapon must not have OnUse, or it will not dig or hit.
+
+  Api.Items.Find("ruby")                       The item again. null if there is none.
+  Api.Items.Find("ruby").CreateItem(5)         Five of them, to give to the player.
+  Api.Items.Picture("extra.png")               A picture from your folder, for your own drawing.
+
+Give the player something, or put it on the ground:
+
+  InGameHUD.Instance.PlayerInventory.AddInventoryItem(item);
+  PickupManager.Instance.CreatePickup(item, position, false);      // needs: using DNA.CastleMinerZ;
+
+A gun has a class of its own. This is a red pistol that takes normal bullets:
+
+      CustomGunClass gun = new CustomGunClass(Api.Items.Number("red_pistol"),
+          Game.Content.Load<Model>(@"Props\Weapons\Conventional\Pistol\Model"),
+          "Red Pistol", "A pistol with more power.", Color.Red, 0.6f, InventoryItemIDs.Bullets, "GunShot4", "Reload");
+      gun.Icon = Api.Items.Picture("red_pistol.png");
+      gun.Pose = PlayerMode.Pistol;           // how the player holds it
+      gun.SecondsBetweenShots = 0.2;
+      gun.ClipCapacity = 12;
+      gun.RoundsPerReload = 12;
+      gun.ReloadTime = TimeSpan.FromSeconds(1.5);
+      CustomItems.Register(gun);              // instead of Items.Add
+
+CustomShotgunClass is the same for a shotgun with five pellets. It takes no model and no sounds.
+
+
+11  RECIPES AND TABS
+------------------------------------------------------------------------------------------------------
+  Api.Crafting.Add("Gems", "Rings",                       // the tab, and the group on it
+      new Ingredient("ring", 1),                          // what it makes, and how many
+      new Ingredient("ruby", 2),                          // what it costs: one or more lines
+      new Ingredient(InventoryItemIDs.Gold, 1));
+  Api.Crafting.TabIcon("Gems", "ruby");                   // the picture beside the name of the tab
+
+- An item of your mod is "ruby". An item of another mod is "FolderName:ruby". An item of the game is
+  InventoryItemIDs.Gold. See 18 for all names.
+- Tabs and groups appear by themselves, in the order in which you use them. There is no limit.
+- Mods that use the same name for a tab share it. The tabs of the game are "Materials", "Tools",
+  "Weapons" and "Structures". Using those names adds to them if the game is in English.
+- The item can be added after the recipe, and by another mod. If it is never added, only this recipe is
+  left out, and the log says so.
+- Players see your recipes on the crafting screen of the loader. Those who have CMZ Vanilla + with Slate
+  UI switched off get there with the button "Recipes of all mods" on the game's own crafting screen.
+- Players can type @honey into the search to see all recipes of a mod with "honey" in its name.
+
+
+12  SETTINGS
+------------------------------------------------------------------------------------------------------
+Make them in Load(). They appear under Mods in the game's main menu, and are kept in settings.txt in your
+folder.
+
+  NumberSetting speed = Api.Settings.Number("Speed", 1, 0.5f, 3, 0.5f, "How fast it goes.");
+                                           // name, normal, lowest, highest, step, help
+  SwitchSetting hints = Api.Settings.Switch("Hints", true, "Shows hints.");
+  ChoiceSetting size = Api.Settings.Choice("Size", "small", "How big it is.", "small", "large");
+                                           // name, normal, help, then all choices
+
+Use them like normal values:  if (hints) ...   if (_random.Next(100) < speed) ...   if (size == "large") ...
+Keep the setting itself in your class, not a copy of its value. Then a change counts at once.
+
+  speed.Changed += ApplySpeed;             Runs your method after the player has changed it.
+  speed.NeedsReload = true;                For one that only works after a restart. The menu says so.
+
+
+13  EVENTS
+------------------------------------------------------------------------------------------------------
+  Api.Events.BlockDug += OnBlockDug;       // in Load()
+  void OnBlockDug(BlockEvent e) { ... }    // in your class
+
+  BlockDug         BlockEvent      This player has dug up a block.     e.Block, e.Position, e.Item (in hand)
+  BlockPlaced      BlockEvent      This player has placed a block.     the same
+  MonsterKilled    MonsterEvent    A monster has died.                 e.Kind, e.Position, e.ByMe
+  DragonKilled     DragonEvent     A dragon has died.                  e.Kind, e.Position, e.ByMe
+  Crafted          CraftEvent      This player has crafted something.  e.Recipe.Result
+  PlayerDied       nothing         This player has died.
+  WorldEntered     nothing
+  WorldLeft        nothing
+
+BlockDug comes only if the tool was good enough to get something out of the block. ByMe is true if this
+player made the kill. A method for an event with "nothing" has empty brackets:  void OnDied() { ... }
+
+A gold bar from every monster that you kill:
+
+      void OnMonsterKilled(MonsterEvent e)
+      {
+          if (!e.ByMe) return;
+          InventoryItem gold = InventoryItem.CreateItem(InventoryItemIDs.Gold, 1);
+          PickupManager.Instance.CreatePickup(gold, e.Position, false);
+      }
+
+If your method stops with an error three times, it is not called any more.
+
+
+14  MESSAGES AND THE LOG
+------------------------------------------------------------------------------------------------------
+  Api.Messages.Show("Text");               In the game. Only this player sees it.
+  Api.Messages.ShowOnce("Text");           Only the first time in each world, for hints.
+  Api.Messages.Log("Text");                Into the log. Good for finding mistakes.
+  Api.Messages.Error("Text", exception);   The same for an error that you caught.
+
+
+15  WORKING WITH OTHER MODS
+------------------------------------------------------------------------------------------------------
+Your mod can use another one if it is there and still work without it.
+
+  if (Api.IsRunning("Gems")) ...                              // in AfterLoad() or later
+
+One mod can offer a method to others:
+
+  Api.Share("price", new Func<int>(Price));                   // in the mod Gems, in Load()
+
+  Func<int> price = Api.Find<Func<int>>("Gems:price");        // in the other mod, in AfterLoad()
+  if (price != null) Api.Messages.Log("It costs " + price());
+
+Use types that both know, such as Func<int> or string. If your mod cannot work at all without the other,
+write  needs = Gems  into mod.txt.
+
+
+16  CHANGING THE GAME ITSELF
+------------------------------------------------------------------------------------------------------
+With Harmony, which is part of the loader, your code can run before or after any method of the game, or
+change what goes into it. This whole mod makes everything cost half the stamina:
+
+      using CMZLoader;
+      using DNA.CastleMinerZ.UI;
+      using HarmonyLib;
+
+      public class HalfStamina : Mod { }
+
+      [HarmonyPatch(typeof(InGameHUD), "UseStamina")]
+      static class CheaperStamina
+      {
+          static void Prefix(ref float amount) { amount *= 0.5f; }
+      }
+
+- [HarmonyPatch] names the class and the method of the game. The loader applies it by itself.
+- Prefix runs before the method and Postfix after it. "ref" lets you change a value. The name of the
+  parameter, here amount, must be the one the game uses.
+- To find methods, open CastleMinerZ.exe in ILSpy, a free program. Look, but don't copy the code.
+- An error in a patch happens in the middle of the game, so the loader cannot catch it and the game can
+  crash. Keep patches small. Look at what is null before you use it.
+- An update of the game can break patches. The parts in 10 to 15 are kept working by the loader.
+- All about Harmony: https://harmony.pardeike.net
+
+
+17  MULTIPLAYER
+------------------------------------------------------------------------------------------------------
+New items are made for your own worlds. Online, everyone needs the same mods. Even then, two PCs can in
+rare cases give the same item different numbers. Mods without new items, such as the one in 3 or 16, only
+change things for the player who has them. If you want your mod to work online, test it with a friend
+before you say that it does.
+
+
+18  NAMES OF ITEMS, BLOCKS AND MONSTERS
+------------------------------------------------------------------------------------------------------
+Items, after InventoryItemIDs. Iron, Copper and Gold are the metals. IronOre and so on come out of the
+ground. Some names are spelled like this in the game, such as AssultRifle. Your editor may suggest a few more,
+such as Snowball and MegaPickAxe, but the game never finished those. Don't use them.
+
+  Metals, ores and sticks:
+  Stick, Coal, CopperOre, IronOre, GoldOre, Diamond, Iron, Copper, Gold
+
+  Blocks and building:
+  DirtBlock, SandBlock, RockBlock, LogBlock, WoodBlock, LanternBlock, BloodStoneBlock, SpaceRock,
+  IronWall, CopperWall, GoldenWall, DiamondWall, Torch, Crate, Snow, Ice, Door, Slime,
+  SpaceRockInventory, StoneContainer, CopperContainer, IronContainer, GoldContainer,
+  DiamondContainer, BloodstoneContainer, SpawnBasic, GlassWindowWood, GlassWindowIron,
+  GlassWindowGold, GlassWindowDiamond, DiamondDoor, LanternFancyBlock, TeleportStation, IronDoor,
+  TechDoor
+
+  Tools:
+  StonePickAxe, CopperPickAxe, IronPickAxe, GoldPickAxe, DiamondPickAxe, BloodstonePickAxe,
+  StoneSpade, CopperSpade, IronSpade, GoldSpade, DiamondSpade, StoneAxe, CopperAxe, IronAxe,
+  GoldAxe, DiamondAxe, Compass, Clock, GPS, TeleportGPS, Chainsaw1, LaserDrill
+
+  Ammo:
+  BrassCasing, IronCasing, GoldCasing, Bullets, IronBullets, GoldBullets, DiamondBullets,
+  BloodStoneBullets, GunPowder, LaserBullets, DiamondCasing
+
+  Guns and knives:
+  Knife, AssultRifle, Pistol, PumpShotgun, BoltActionRifle, SMGGun, GoldKnife, GoldAssultRifle,
+  GoldPistol, GoldPumpShotgun, GoldBoltActionRifle, GoldSMGGun, DiamondKnife, DiamondAssultRifle,
+  DiamondPistol, DiamondPumpShotgun, DiamondBoltActionRifle, DiamondSMGGun, BloodStoneKnife,
+  BloodStoneAssultRifle, BloodStonePistol, BloodStonePumpShotgun, BloodStoneBoltActionRifle,
+  BloodStoneSMGGun, LMGGun, GoldLMGGun, DiamondLMGGun, BloodStoneLMGGun
+
+  Laser weapons:
+  IronSpaceAssultRifle, IronSpacePistol, IronSpacePumpShotgun, IronSpaceBoltActionRifle,
+  IronSpaceSMGGun, CopperSpaceAssultRifle, CopperSpacePistol, CopperSpacePumpShotgun,
+  CopperSpaceBoltActionRifle, CopperSpaceSMGGun, GoldSpaceAssultRifle, GoldSpacePistol,
+  GoldSpacePumpShotgun, GoldSpaceBoltActionRifle, GoldSpaceSMGGun, DiamondSpaceAssultRifle,
+  DiamondSpacePistol, DiamondSpacePumpShotgun, DiamondSpaceBoltActionRifle, DiamondSpaceSMGGun,
+  IronLaserSword, CopperLaserSword, GoldLaserSword, DiamondLaserSword, BloodStoneLaserSword,
+  PrecisionLaser
+
+  Explosives and rockets:
+  TNT, C4, RocketLauncher, RocketLauncherGuided, RocketAmmo, ExplosivePowder, Grenade,
+  StickyGrenade, BasicGrenadeLauncher
+
+Blocks, after BlockTypeEnum:
+
+  Empty, Dirt, Grass, Sand, Lantern, FixedLantern, Rock, GoldOre, IronOre, CopperOre, CoalOre,
+  DiamondOre, SurfaceLava, DeepLava, Bedrock, Snow, Ice, Log, Leaves, Wood, BloodStone, SpaceRock,
+  IronWall, CopperWall, GoldenWall, DiamondWall, Torch, TorchPOSX, TorchNEGZ, TorchNEGX, TorchPOSZ,
+  TorchPOSY, TorchNEGY, Crate, NormalLowerDoorClosedZ, NormalLowerDoorClosedX, NormalLowerDoor,
+  NormalUpperDoorClosed, NormalLowerDoorOpenZ, NormalLowerDoorOpenX, NormalUpperDoorOpen, TNT, C4,
+  Slime, SpaceRockInventory, GlassBasic, GlassIron, GlassStrong, GlassMystery, CrateStone,
+  CrateCopper, CrateIron, CrateGold, CrateDiamond, CrateBloodstone, CrateSafe, SpawnPointBasic,
+  SpawnPointBuilder, SpawnPointCombat, SpawnPointExplorer, StrongLowerDoorClosedZ,
+  StrongLowerDoorClosedX, StrongLowerDoor, StrongUpperDoorClosed, StrongLowerDoorOpenZ,
+  StrongLowerDoorOpenX, StrongUpperDoorOpen, LanternFancy, TurretBlock, LootBlock, LuckyLootBlock,
+  BombBlock, EnemySpawnOn, EnemySpawnOff, EnemySpawnRareOn, EnemySpawnRareOff, EnemySpawnAltar,
+  TeleportStation, CraftingStation, HellForge, AlienSpawnOn, AlienSpawnOff, HellSpawnOn,
+  HellSpawnOff, BossSpawnOn, BossSpawnOff, EnemySpawnDim, EnemySpawnRareDim, AlienSpawnDim,
+  HellSpawnDim, BossSpawnDim, AlienHordeOn, AlienHordeOff, AlienHordeDim
+
+Monsters, after EnemyTypeEnum:
+
+  ZOMBIE_...  ARCHER_...  SKEL_...  FELGUARD  HELL_LORD  ALIEN  TREASURE_ZOMBIE  ANTLER_BEAST  REAPER
+
+  Zombies, archers and skeletons have many kinds, such as ZOMBIE_0_3. To ask for any of them:
+  if (e.Kind.ToString().StartsWith("ZOMBIE")) ...
+
+Dragons, after DragonTypeEnum:  FIRE  FOREST  LIZARD  ICE  SKELETON
+
+
+Harmony is by Andreas Pardeike, under the MIT license.

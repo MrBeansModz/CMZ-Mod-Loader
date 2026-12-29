@@ -1,0 +1,18 @@
+# Built files
+dist/
+release/
+*.dll
+*.exe
+*.pdb
+*.zip
+!lib/Harmony/0Harmony.dll
+
+# Made by the player's own game: settings, farms and logs. Keep these private.
+settings.txt
+disabled.txt
+gamepath.txt
+worlds/
+Logs/
+*.log
+pictures.cache
+Added zips/

@@ -1,0 +1,5 @@
+name = Slate UI
+author = Beans
+version = 0.2
+description = A cleaner crafting screen: soft dark panels, recipe names, search and scrolling.
+needs loader = 0.6

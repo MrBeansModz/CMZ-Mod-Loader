@@ -1,0 +1,4 @@
+name = Glow and Reflections
+author = Beans
+version = 0.3.1
+description = Glowing lava and torches, reflecting ice and glass, soft shading in corners, and fog lit by the sun and lamps. Change it in Graphics in the menu.

@@ -1,0 +1,6 @@
+name = CMZ Vanilla +
+author = Beans
+version = 1.1.5
+description = New land and water, more blocks, plants, skies, light, far view, a new crafting screen and a new hotbar. Each part has its own switch.
+when off = Worlds made with it need it. Without it, their land and farms can be damaged.
+needs loader = 0.6

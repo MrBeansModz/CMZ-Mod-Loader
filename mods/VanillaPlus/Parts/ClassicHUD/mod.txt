@@ -1,0 +1,4 @@
+name = Classic HUD
+author = Beans
+version = 0.1.1
+description = One hotbar at the bottom, with hearts and stamina right above it. G switches to your other row.

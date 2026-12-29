@@ -1,0 +1,29 @@
+CMZ MOD LOADER   by Beans
+Runs CastleMiner Z with mods. Unofficial: not made or supported by DigitalDNA Games.
+
+INSTALL
+1. You need CastleMiner Z on Steam. Start it once from Steam before you use this.
+2. Unzip the whole folder anywhere, for example into Documents. Not into the game's folder.
+3. Start Steam, run CMZModLauncher.exe and click "Play modded". It works with and without mods.
+Windows may warn about the launcher, because it has no paid signature.
+The game's own files are never changed. "Play vanilla" starts the game without mods.
+
+ADD MODS
+Copy your worlds somewhere safe first.
+Drop a mod into the Mods folder, as a zip or unpacked. Do it whenever you like: the launcher adds it right away.
+If the game is running, open Mods in its main menu and click "Reload mods", or just start it again later.
+Switch mods on and off in the launcher, or in the game under Mods.
+A mod is a program with full access to your PC, so only install mods from people you trust.
+
+UPDATE
+A mod: drop the new version into the Mods folder. Your settings, switches and farms stay. An older version never
+replaces a newer one this way.
+The loader: close the game and the launcher, and unzip the new version over the old folder. Your mods stay.
+Don't delete the Mods folder: your settings are in it, and your farms if you use Mystical Farming.
+
+IF SOMETHING GOES WRONG
+"Needs a newer mod loader" means that a mod was made for a newer version of this. Update the loader.
+"View log" in the launcher opens Logs\loader.log, which says which mod failed.
+The log can contain the name of your Windows user, so look before you post it.
+
+Uses Harmony by Andreas Pardeike (MIT license, included).

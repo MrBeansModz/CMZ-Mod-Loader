@@ -1,0 +1,4 @@
+name = Mystical Farming
+author = Beans
+version = 0.6.2
+description = Grow coal, metals, diamonds and more from seeds, with machines, altars, armor, bows and guns. Inspired by Mystical Agriculture. Single-player only.

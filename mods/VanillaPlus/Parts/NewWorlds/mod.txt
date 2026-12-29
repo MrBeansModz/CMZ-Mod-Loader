@@ -1,0 +1,5 @@
+name = New Worlds
+author = Beans
+version = 0.6
+description = New worlds get wide woods, islands, canyons, mountains and frozen seas with real water, thicker ground, and ruins, towers and dungeons to find. Worlds you already have stay as they are.
+when off = Worlds you create from now on get the game's own land. Worlds with the new land keep it.

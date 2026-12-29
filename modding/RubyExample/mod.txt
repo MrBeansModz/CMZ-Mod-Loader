@@ -1,0 +1,6 @@
+name = Ruby Example
+author = Beans
+version = 1.0
+description = A small mod to learn from: a gem, a pickaxe, an item that heals, recipes, settings and an event.
+api = 1
+needs loader = 0.6

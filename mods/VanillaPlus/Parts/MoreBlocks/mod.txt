@@ -1,0 +1,5 @@
+name = More Blocks
+author = Beans
+version = 0.1.2
+description = Adds 14 stones and building blocks, with stairs and slabs. New blocks can only be placed while nobody else is in your world.
+when off = No recipes for the new blocks. The ones you have stay.

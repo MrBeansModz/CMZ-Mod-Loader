@@ -1,0 +1,4 @@
+name = Biome Skies
+author = Beans
+version = 1.2
+description = A detailed, moving sky for every biome, with real clouds, sun, moon, stars and northern lights.
