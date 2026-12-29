@@ -22,6 +22,10 @@ Real pictures from the game, with both mods on. Click one to see it large.
 | [![An infusion altar at night](docs/pictures/altar.jpg)](docs/pictures/altar.jpg)<br>An altar at night | [![An old stone tower in a meadow](docs/pictures/tower.jpg)](docs/pictures/tower.jpg)<br>A tower to explore |
 | [![A bow in the hand in front of the farm](docs/pictures/hotbar.jpg)](docs/pictures/hotbar.jpg)<br>An essence bow, and the new hotbar | [![The crafting screen with the machines of Mystical Farming](docs/pictures/crafting.jpg)](docs/pictures/crafting.jpg)<br>The new crafting screen |
 
+**All 419 new items and blocks**, with their names. Click it to see it large. The game drew every icon, and they are put together in one picture.
+
+<a href="docs/pictures/all-items.jpg"><img src="docs/pictures/all-items.jpg" width="560" alt="All 419 items and blocks of CMZ Vanilla + and Mystical Farming, in groups with their names"></a>
+
 ## Play
 
 Download the Mod Loader and the mods you want from the [Releases](../../releases) page. Don't use the green **Code** button: that is only the source code.
