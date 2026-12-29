@@ -68,3 +68,7 @@ The code is C# 5, for the compiler that comes with Windows.
 
 - Mystical Farming is inspired by the Minecraft mods [Mystical Agriculture](https://www.curseforge.com/minecraft/mc-mods/mystical-agriculture), Mystical Agradditions and Mystical Automation by **BlakeBr0**. The ideas and many names come from there. No files of those mods are used. It is not made or approved by BlakeBr0 or Mojang.
 - [Harmony](https://github.com/pardeike/Harmony) by Andreas Pardeike, under the [MIT license](lib/Harmony/LICENSE.txt).
+
+## License
+
+[MIT](LICENSE): you may use, change and share this code, also in your own mods, if you keep the license text with it. It covers Beans' own work. CastleMiner Z and everything that comes from it belong to its makers, and Harmony has its own license.
